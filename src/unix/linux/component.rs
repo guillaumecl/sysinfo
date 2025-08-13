@@ -295,12 +295,8 @@ impl ComponentInner {
             });
             let component = &mut component.inner;
             let name = get_file_line(&folder.join("name"), 16);
-            let component_id = folder
-                .file_name()
-                .and_then(OsStr::to_str)
-                .map(|f| format!("{f}_{id}"));
             component.name = name.unwrap_or_default();
-            component.id = component_id;
+            component.id = Some(format!("{}_{id}", component.name));
             let device_model = get_file_line(&folder.join("device/model"), 16);
             component.device_model = device_model;
             fill_component(component, item, folder, filename);
@@ -489,7 +485,7 @@ mod tests {
         assert_eq!(components[0].inner.name, "test_name");
         assert_eq!(components[0].label(), "test_name temp1");
         assert_eq!(components[0].temperature(), Some(1.234));
-        assert_eq!(components[0].id(), Some("hwmon0_1"));
+        assert_eq!(components[0].id(), Some("test_name_1"));
     }
 
     #[test]
@@ -521,7 +517,7 @@ mod tests {
         assert_eq!(components[0].temperature(), Some(1.234));
         assert_eq!(components[0].max(), Some(1.234));
         assert_eq!(components[0].critical(), Some(0.1));
-        assert_eq!(components[0].id(), Some("hwmon0_1"));
+        assert_eq!(components[0].id(), Some("test_name_1"));
     }
 
     #[test]
@@ -554,14 +550,14 @@ mod tests {
         assert_eq!(components[0].label(), "test_name test_label1");
         assert_eq!(components[0].temperature(), Some(1.234));
         assert_eq!(components[0].max(), Some(1.234));
-        assert_eq!(components[0].id(), Some("hwmon0_1"));
+        assert_eq!(components[0].id(), Some("test_name_1"));
         assert_eq!(components[0].critical(), Some(0.1));
 
         assert_eq!(components[1].inner.name, "test_name");
         assert_eq!(components[1].label(), "test_name test_label2");
         assert_eq!(components[1].temperature(), Some(5.678));
         assert_eq!(components[1].max(), Some(5.678));
-        assert_eq!(components[1].id(), Some("hwmon0_2"));
+        assert_eq!(components[1].id(), Some("test_name_2"));
         assert_eq!(components[1].critical(), Some(0.2));
     }
 
@@ -601,14 +597,14 @@ mod tests {
         assert_eq!(components[0].temperature(), Some(1.234));
         assert_eq!(components[0].max(), Some(1.234));
         assert_eq!(components[0].critical(), Some(0.1));
-        assert_eq!(components[0].id(), Some("hwmon0_1"));
+        assert_eq!(components[0].id(), Some("test_name_1"));
 
         assert_eq!(components[1].inner.name, "test_name");
         assert_eq!(components[1].label(), "test_name test_label2 test_model");
         assert_eq!(components[1].temperature(), Some(5.678));
         assert_eq!(components[1].max(), Some(5.678));
         assert_eq!(components[1].critical(), Some(0.2));
-        assert_eq!(components[1].id(), Some("hwmon0_2"));
+        assert_eq!(components[1].id(), Some("test_name_2"));
     }
 
     #[test]

@@ -276,7 +276,7 @@ impl Component {
     ///
     /// | OS | Computed ID by `sysinfo` | Example |
     /// |----|--------------------------|----------|
-    /// | Linux/hwmon | hwmon file concatenated with the temp index. | ` hwmon0_1` if the temperature data comes from the `hwmon0/temp1_input` file. |
+    /// | Linux/hwmon | hwmon name concatenated with the temp index. | ` coretemp_1` if the temperature data comes from the `hwmon0/temp1_input` with `hwmon0/name` is `coretemp`. |
     /// | Linux/thermal | thermal file name | `thermal_zone0` |
     /// | FreeBSD | `cpu_` concatenated with the core index. | `cpu_1` for the first core. |
     /// | macOS/arm | Serial ID reported by the HID driver. | |
